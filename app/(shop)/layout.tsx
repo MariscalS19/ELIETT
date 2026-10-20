@@ -1,7 +1,9 @@
 import Navbar from '@/components/Navbar';
 import { CartProvider } from './_context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
-export default function ShopLayout({
+import Footer from '@/components/Footer';
+
+export default async function ShopLayout({
     children,
     modal,
 }: Readonly<{
@@ -14,6 +16,7 @@ export default function ShopLayout({
             <main> {children} </main>
             {modal}
             <CartDrawer />
+            <Footer />
         </CartProvider>
     );
 }
