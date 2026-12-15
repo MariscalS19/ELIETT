@@ -96,14 +96,24 @@ DB_NAME=your-database-name
 DB_PORT=3306
 
 JWT_SECRET=your-long-jwt-secret
-
-ADMIN_HASH=your-argon2-encoded-hash
-ADMIN_HASH_B64=your-base64-encoded-argon2-hash
 ```
 
-### 3. Generate the admin password hash
+### 3. Initialize the local database
 
-Use an external tool or a script to generate an Argon2 hash for the admin password and encode the hash in Base64 representation so you can paste them into `ADMIN_HASH` and `ADMIN_HASH_B64` to avoid server formatting issues.
+The seed creates the MySQL tables used by the app, adds three sample products with inventory and images, and creates the `eliett` admin user. It reads `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `DB_PORT` from `.env.local` or `.env`. Set a password for the admin before running it:
+
+```powershell
+$env:SEED_ADMIN_PASSWORD = "choose-a-local-admin-password"
+pnpm db:seed
+```
+
+The seed is safe to rerun: it updates the sample products and admin password without removing other products or users. To intentionally remove all current products, product images, inventory, and users before recreating the sample data, run:
+
+```powershell
+pnpm db:seed -- --reset
+```
+
+This reset does not drop the tables. The seed references the bundled `/mainCover.webp` and `/loginCover.webp` files for sample product images.
 
 ### 4. Run the app locally
 
@@ -111,7 +121,7 @@ Use an external tool or a script to generate an Argon2 hash for the admin passwo
 npm run dev
 ```
 
-The application will start in development mode with the storefront and admin routes handled through the App Router.
+The application will start in development mode with the storefront and admin routes handled through the App Router. Sign in with username `eliett` and the password assigned to `SEED_ADMIN_PASSWORD`.
 
 ### 5. Build for production
 
@@ -130,8 +140,7 @@ The application currently relies on the following variables:
 - `DB_NAME`
 - `DB_PORT`
 - `JWT_SECRET`
-- `ADMIN_HASH`
-- `ADMIN_HASH_B64`
+- `SEED_ADMIN_PASSWORD` (only when running the database seed)
 
 ## Notes
 
