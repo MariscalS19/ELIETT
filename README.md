@@ -89,18 +89,13 @@ If your repository includes an `.env.example`, copy it to `.env.local` and fill 
 If you do not have an `.env.example` yet, create `.env.local` with the following variables:
 
 ```bash
-DB_HOST=your-mysql-host
-DB_USER=your-mysql-user
-DB_PASSWORD=your-mysql-password
-DB_NAME=your-database-name
-DB_PORT=3306
-
+DATABASE_URL="mysql://your-user:your-password@your-host:3306/your-database"
 JWT_SECRET=your-long-jwt-secret
 ```
 
 ### 3. Initialize the local database
 
-The seed creates the MySQL tables used by the app, adds three sample products with inventory and images, and creates the `eliett` admin user. It reads `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `DB_PORT` from `.env.local` or `.env`. Set a password for the admin before running it:
+The seed creates the MySQL tables used by the app, adds three sample products with inventory and images, and creates the `eliett` admin user. It reads `DATABASE_URL` from `.env.local` or `.env`. Set a password for the admin before running it:
 
 ```powershell
 $env:SEED_ADMIN_PASSWORD = "choose-a-local-admin-password"
@@ -134,13 +129,11 @@ npm start
 
 The application currently relies on the following variables:
 
-- `DB_HOST`
-- `DB_USER`
-- `DB_PASSWORD`
-- `DB_NAME`
-- `DB_PORT`
+- `DATABASE_URL`
 - `JWT_SECRET`
 - `SEED_ADMIN_PASSWORD` (only when running the database seed)
+
+`DB_USER`, `DB_PASSWORD`, and `DB_NAME` in `.env.example` are only used by Docker Compose to initialize the local MySQL container; keep them aligned with `DATABASE_URL`.
 
 ## Notes
 

@@ -8,6 +8,7 @@ dotenv.config({ path: ['.env.local', '.env'] });
 const reset = process.argv.includes('--reset');
 const adminUsername = process.env.SEED_ADMIN_USERNAME || 'eliett';
 const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+const databaseUrl = process.env.DATABASE_URL;
 
 if (!adminPassword) {
     console.error(
@@ -16,20 +17,8 @@ if (!adminPassword) {
     process.exit(1);
 }
 
-const requiredDatabaseVariables = [
-    'DB_HOST',
-    'DB_USER',
-    'DB_PASSWORD',
-    'DB_NAME',
-];
-const missingDatabaseVariables = requiredDatabaseVariables.filter(
-    (name) => !process.env[name]
-);
-
-if (missingDatabaseVariables.length > 0) {
-    console.error(
-        `Missing database configuration: ${missingDatabaseVariables.join(', ')}`
-    );
+if (!databaseUrl) {
+    console.error('Set DATABASE_URL before running the seed.');
     process.exit(1);
 }
 
@@ -132,13 +121,7 @@ const schema = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
-const connection = await mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
-    port: Number(process.env.DB_PORT || 3306),
-});
+const connection = await mysql.createConnection(databaseUrl);
 
 let transactionStarted = false;
 
