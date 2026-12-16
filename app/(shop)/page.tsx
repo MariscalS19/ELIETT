@@ -1,6 +1,6 @@
 import styles from './page.module.css';
 import Image from 'next/image';
-import { getCachedPublicProducts } from '@/backend/db/products';
+import { getCachedPublicProducts } from '@/backend/db';
 import Link from 'next/link';
 
 const categoryCards = [
