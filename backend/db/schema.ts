@@ -103,9 +103,15 @@ export type NewProduct = typeof products.$inferInsert;
 
 export type ProductVariant = typeof productVariants.$inferSelect;
 export type NewProductVariant = typeof productVariants.$inferInsert;
+export type NewProductVariantInput = Omit<NewProductVariant, "productId">;
 
 export type ProductImage = typeof productImages.$inferSelect;
 export type NewProductImage = typeof productImages.$inferInsert;
+export type NewProductImageInput = Omit<NewProductImage, "productId"> & {
+  file?: File;
+  previewUrl?: string;
+  fileName?: string;
+};
 
 export type ProductWithDetails = Product & {
   variants: ProductVariant[];
@@ -113,6 +119,6 @@ export type ProductWithDetails = Product & {
 };
 
 export type NewProductWithDetails = NewProduct & {
-  variants: NewProductVariant[];
-  images: NewProductImage[];
+  variants: NewProductVariantInput[];
+  images: NewProductImageInput[];
 };
