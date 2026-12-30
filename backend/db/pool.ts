@@ -7,7 +7,7 @@ const globalForDb = globalThis as unknown as {
   mysqlPool: mysql.Pool | undefined;
 };
 
-const pool =
+export const pool =
   globalForDb.mysqlPool ??
   mysql.createPool({
     uri: process.env.DATABASE_URL!,
