@@ -1,4 +1,4 @@
-import { getCachedProductById } from '@/backend/db/products';
+import { getCachedProductById } from '@/backend/db';
 import ProductModalClient from '../../_components/ProductModal';
 import { notFound } from 'next/navigation';
 

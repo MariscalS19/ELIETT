@@ -1,21 +1,20 @@
-import mysql from 'mysql2/promise';
+import { drizzle } from "drizzle-orm/mysql2";
+import mysql from "mysql2/promise";
+import * as schema from "./schema";
 
 //forcing the pool as global to avoid duplicates in next.js hot reload
 const globalForDb = globalThis as unknown as {
-    connPool: mysql.Pool | undefined;
+  mysqlPool: mysql.Pool | undefined;
 };
 
 export const pool =
-    globalForDb.connPool ||
-    mysql.createPool({
-        host: process.env.DB_HOST,
-        user: process.env.DB_USER,
-        password: process.env.DB_PASSWORD,
-        database: process.env.DB_NAME,
-        port: parseInt(process.env.DB_PORT || '3306'),
-        waitForConnections: true,
-        connectionLimit: 10,
-        queueLimit: 0,
-    });
+  globalForDb.mysqlPool ??
+  mysql.createPool({
+    uri: process.env.DATABASE_URL!,
+    waitForConnections: true,
+    connectionLimit: 10,
+  });
 
-if (process.env.NODE_ENV !== 'production') globalForDb.connPool = pool;
+if (process.env.NODE_ENV !== "production") globalForDb.mysqlPool = pool;
+
+export const db = drizzle({ client: pool, schema, mode: "default" });

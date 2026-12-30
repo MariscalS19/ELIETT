@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getCachedProductById } from '@/backend/db/products';
+import { getCachedProductById } from '@/backend/db';
 import ProductDetailClient from './_components/ProductDetailClient';
 
 interface ProductPageProps {

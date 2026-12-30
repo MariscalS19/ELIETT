@@ -26,7 +26,7 @@ export default function ImageCarrousel({
 
         [nextIndex, prevIndex].forEach((idx) => {
             const img = new window.Image();
-            img.src = images[idx].image_url;
+            img.src = images[idx].imageUrl;
         });
     }, [currentImgIdx, images, imagesLength]);
 
@@ -49,7 +49,7 @@ export default function ImageCarrousel({
             <div className={styles.productImageWrap}>
                 <Image
                     key={`bg-${currentImg.id}`}
-                    src={currentImg.image_url}
+                    src={currentImg.imageUrl}
                     alt=''
                     fill
                     unoptimized
@@ -59,7 +59,7 @@ export default function ImageCarrousel({
 
                 <Image
                     key={currentImg.id}
-                    src={currentImg.image_url}
+                    src={currentImg.imageUrl}
                     alt={productName}
                     fill
                     priority

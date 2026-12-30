@@ -1,57 +1,69 @@
-'use server';
-import { cookies } from 'next/headers';
-import verifyAdminPassword from '@/backend/utils/verify';
-import { signJWT } from '@/backend/utils/authUtils';
-import { pool } from '@/backend/db/pool';
-
-const COOKIE_NAME = 'admin_session';
-const COOKIE_MAX_AGE = 336 * 60 * 60; // 336 hours in seconds | 2 weeks
+"use server";
+import { db, users } from "@/backend/db";
+import { eq } from "drizzle-orm";
+import { adminLoginSchema } from "@/backend/validations";
+import { cookies } from "next/headers";
+import { signJWT, verifyAdminPassword } from "@/backend/utils";
 
 export async function logAdminAction(prevState: any, formData: FormData) {
-    const password = formData.get('password')?.toString();
+  const rawPassword = formData.get("password")?.toString();
 
-    if (!password || password.trim() === '') {
-        return { success: false, message: 'Password is required' };
+  const parsed = adminLoginSchema.safeParse({
+    password: typeof rawPassword === "string" ? rawPassword : "",
+  });
+
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: parsed.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+
+  const { password } = parsed.data;
+
+  try {
+    const [user] = await db
+      .select({
+        id: users.id,
+        username: users.username,
+        passwordHash: users.passwordHash,
+      })
+      .from(users)
+      .where(eq(users.username, "eliett"))
+      .limit(1);
+
+    if (!user) {
+      return { success: false, message: "Invalid credentials" };
     }
 
-    try {
-        const [rows]: any = await pool.execute(
-            'SELECT id, username, password_hash FROM users WHERE username = ?',
-            ['eliett']
-        );
+    const isPasswordValid = await verifyAdminPassword(
+      user.passwordHash,
+      password,
+    );
 
-        if (!rows || rows.length === 0) {
-            return { success: false, message: 'Invalid credentials' };
-        }
-
-        const user = rows[0];
-        const isPasswordValid = await verifyAdminPassword(
-            user.password_hash,
-            password
-        );
-
-        if (!isPasswordValid) {
-            return { success: false, message: 'Invalid credentials' };
-        }
-
-        const token = await signJWT({ id: user.id, user: user.username });
-        const cookieStore = await cookies();
-        cookieStore.set(COOKIE_NAME, token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            maxAge: COOKIE_MAX_AGE,
-            path: '/',
-        });
-        return { success: true, message: 'Action logged successfully' };
-    } catch (error: any) {
-        if (error.message === 'NEXT_REDIRECT') {
-            throw error; // Re-throw the redirect error to be handled by Next.js
-        }
-        console.error('Error during admin action logging:', error);
-        return {
-            success: false,
-            message: 'An error occurred while logging the action',
-        };
+    if (!isPasswordValid) {
+      return { success: false, message: "Invalid credentials" };
     }
+
+    const token = await signJWT({ id: user.id, user: user.username });
+    const cookieStore = await cookies();
+    cookieStore.set("admin_session", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 604800, // 1 week in seconds
+      path: "/",
+    });
+
+    return { success: true, message: "Action logged successfully" };
+  } catch (error: any) {
+    if (error.message === "NEXT_REDIRECT") {
+      throw error; // Re-throw the redirect error to be handled by Next.js
+    }
+    console.error("Error during admin action logging:", error);
+    return {
+      success: false,
+      message: "An error occurred while logging the action",
+    };
+  }
 }

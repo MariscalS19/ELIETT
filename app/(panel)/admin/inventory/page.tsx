@@ -1,8 +1,8 @@
-import InventoryOverview from './_components/InventoryOverview';
-import { fetchAdminProductsFromDB } from '@/backend/db/products';
+import InventoryOverview from "./_components/InventoryOverview";
+import { getAdminProducts } from "@/backend/db";
 
 export default async function InventoryPage() {
-    const products = await fetchAdminProductsFromDB();
+  const products = await getAdminProducts();
 
-    return <InventoryOverview initialProducts={products} />;
+  return <InventoryOverview initialProducts={products} />;
 }

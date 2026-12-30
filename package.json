@@ -1,42 +1,46 @@
 {
-    "name": "eliett",
-    "version": "0.1.0",
-    "private": true,
-    "scripts": {
-        "dev": "next dev",
-        "build": "next build --webpack",
-        "start": "next start -p $PORT",
-        "lint": "eslint",
-        "test": "rm -rf .next && next build && next start -p 3003"
-    },
-    "dependencies": {
-        "browser-image-compression": "^2.0.2",
-        "dotenv": "^17.4.2",
-        "hash-wasm": "^4.12.0",
-        "jose": "^6.2.12",
-        "mysql2": "^3.24.6",
-        "next": "16.4.2",
-        "react": "19.3.0",
-        "react-dom": "19.3.0",
-        "react-icons": "^5.7.0",
-        "sileo": "^0.1.6",
-        "sortablejs": "^1.15.7"
-    },
-    "devDependencies": {
-        "@next/swc-wasm-nodejs": "16.3.6",
-        "@tailwindcss/postcss": "^4.3.3",
-        "@types/node": "^20.19.43",
-        "@types/react": "^19.3.0",
-        "@types/react-dom": "^19.3.0",
-        "@types/sortablejs": "^1.15.9",
-        "eslint": "10.8.0",
-        "eslint-config-next": "16.4.2",
-        "typescript": "^5.9.3"
-    },
-    "overrides": {
-        "brace-expansion": "^5.0.8",
-        "minimatch": "^9.0.5",
-        "postcss": "^8.4.49",
-        "next": {}
-    }
+  "name": "eliett",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start -p $PORT",
+    "lint": "eslint",
+    "test": "rm -rf .next && next build && next start -p 3003",
+    "db:seed": "node scripts/seed-db.mjs"
+  },
+  "dependencies": {
+    "browser-image-compression": "^2.0.2",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "0.45.4",
+    "drizzle-zod": "0.8.3",
+    "hash-wasm": "^4.12.0",
+    "jose": "^6.2.12",
+    "mysql2": "^3.24.6",
+    "next": "16.5.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-icons": "^5.7.0",
+    "sortablejs": "^1.15.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "16.3.6",
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sortablejs": "^1.15.9",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.8.0",
+    "eslint-config-next": "16.4.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "brace-expansion": "^5.0.8",
+    "minimatch": "^9.0.5",
+    "postcss": "^8.4.49",
+    "next": {}
+  }
 }

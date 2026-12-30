@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: eliett_mysql_dev
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_pass}
+      MYSQL_DATABASE: ${DB_NAME:-eliett_dev}
+      MYSQL_USER: ${DB_USER:-eliett_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-eliett_dev_pass}
+    ports:
+      - "3307:3306"
+    volumes:
+      - eliett_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root_dev_pass}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  eliett_mysql_data:
