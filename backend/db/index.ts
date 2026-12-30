@@ -1,18 +1,11 @@
-export { db, pool } from './pool';
+export { db, pool } from "./pool";
+export { productImages, productVariants, products, users } from "./schema";
 export {
-    productImages,
-    productVariants,
-    products,
-    users,
-} from './schema';
-export {
-    createProduct,
-    deleteProduct,
-    fetchAdminProductsFromDB,
-    fetchProductByIdFromDB,
-    fetchPublicProductsFromDB,
-    getCachedProductById,
-    getCachedPublicProducts,
-    updateProduct,
-    updateProductVisibility,
-} from './products';
+  createProduct,
+  deleteProduct,
+  getAdminProducts,
+  getCachedProductById,
+  getCachedPublicProducts,
+  updateProduct,
+  updateProductVisibility,
+} from "./products";
