@@ -15,14 +15,14 @@ const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_PHONE;
 export default function ProductDetailClient({ product }: { product: Product }) {
     const { addToCart } = useCart();
 
-    const availableVariant = product.inventory.find((v) => v.stock > 0);
+    const availableVariant = product.variants.find((v) => v.stock > 0);
     const [selectedSize, setSelectedSize] = useState<string>(
-        availableVariant?.size || product.inventory[0]?.size || 'S'
+        availableVariant?.size || product.variants[0]?.size || 'S'
     );
 
     const mainImage =
-        product.images.find((item) => item.position === 1)?.image_url ||
-        product.images[0]?.image_url ||
+        product.images.find((item) => item.position === 1)?.imageUrl ||
+        product.images[0]?.imageUrl ||
         '';
 
     const handleSingleWhatsAppOrder = () => {
@@ -31,7 +31,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             `*${product.name}*`,
             `- *Model:* ${product.model}`,
             `- *Size:* ${selectedSize}`,
-            `- *Price:* $${product.gdl_price.toLocaleString('es-MX')} MXN\n`,
+            `- *Price:* $${product.gdlPrice.toLocaleString('es-MX')} MXN\n`,
             `Please let me know the next steps to complete the purchase. Thank you!`,
         ].join('\n');
 
@@ -44,7 +44,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             id: product.id,
             name: product.name,
             model: product.model,
-            price: product.gdl_price,
+            price: product.gdlPrice,
             image: mainImage,
             size: selectedSize,
             color: product.color,
@@ -72,7 +72,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     <span className={styles.modelCode}>{product.model}</span>
                     <h1 className={styles.productTitle}>{product.name}</h1>
                     <p className={styles.priceTag}>
-                        ${product.gdl_price.toLocaleString('es-MX')} MXN
+                        ${product.gdlPrice.toLocaleString('es-MX')} MXN
                     </p>
 
                     <hr className={styles.divider} />
@@ -82,7 +82,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                             Select Size: <strong>{selectedSize}</strong>
                         </label>
                         <SizeSelector
-                            inventory={product.inventory}
+                            inventory={product.variants}
                             selectedSize={selectedSize}
                             onSelectSize={setSelectedSize}
                         />

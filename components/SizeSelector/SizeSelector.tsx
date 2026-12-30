@@ -1,5 +1,5 @@
 import styles from './SizeSelector.module.css';
-import { ProductVariant } from '@/types';
+import type { ProductVariant } from '@/types';
 
 interface SizeSelectorProps {
     inventory: ProductVariant[];
