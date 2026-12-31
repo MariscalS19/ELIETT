@@ -18,3 +18,9 @@
         rgba(97, 58, 180, 1) 90%
     );
 }
+
+@media (max-width: 640px) {
+    .main {
+        padding: 0.85rem 0.65rem 2rem;
+    }
+}
