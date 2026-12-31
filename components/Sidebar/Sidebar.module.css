@@ -153,3 +153,25 @@
 .sidebar.collapsed .label {
     display: none;
 }
+
+@media (max-width: 640px) {
+    .sidebar,
+    .sidebar.collapsed {
+        width: 64px;
+    }
+
+    .sidebarHeader {
+        justify-content: center;
+        padding: 0.8rem 0.25rem;
+    }
+
+    .sidebarTitle,
+    .label {
+        display: none;
+    }
+
+    .navItem {
+        justify-content: center;
+        padding: 0.85rem 0.25rem;
+    }
+}
